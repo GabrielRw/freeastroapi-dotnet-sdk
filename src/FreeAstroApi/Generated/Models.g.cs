@@ -10355,6 +10355,12 @@ namespace FreeAstroApi.Models
         public string TimezoneUsed { get; set; } = default!;
 
         /// <summary>
+        /// The <c>ephemeris</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("ephemeris")]
+        public global::FreeAstroApi.Models.EphemerisInfo? Ephemeris { get; set; }
+
+        /// <summary>
         /// Fields returned by the API that this SDK version does not model yet.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -14653,6 +14659,12 @@ namespace FreeAstroApi.Models
         public string TimezoneUsed { get; set; } = default!;
 
         /// <summary>
+        /// The <c>ephemeris</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("ephemeris")]
+        public global::FreeAstroApi.Models.EphemerisInfo? Ephemeris { get; set; }
+
+        /// <summary>
         /// The <c>system</c> field.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("system")]
@@ -14909,6 +14921,14 @@ namespace FreeAstroApi.Models
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("dasha_mode")]
         public string? DashaMode { get; set; }
+
+        /// <summary>
+        /// date: calendar-date boundaries (default). datetime: exact boundary instants from the unrounded Moon and 365.25-day years, added as start_datetime/end_datetime in UTC (requires dasha_mode=classical).
+        ///
+        /// Allowed values: <c>date</c>, <c>datetime</c>. Default: <c>date</c>.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("boundary_precision")]
+        public string? BoundaryPrecision { get; set; }
 
         /// <summary>
         /// Fields returned by the API that this SDK version does not model yet.
@@ -16109,6 +16129,42 @@ namespace FreeAstroApi.Models
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("station")]
         public bool Station { get; set; }
+
+        /// <summary>
+        /// Fields returned by the API that this SDK version does not model yet.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonExtensionData]
+        public global::System.Collections.Generic.Dictionary<string, global::System.Text.Json.JsonElement>? AdditionalProperties { get; set; }
+    }
+
+    /// <summary>
+    /// Ephemeris engine that computed a response (calculation provenance).
+    /// </summary>
+    public partial class EphemerisInfo
+    {
+        /// <summary>
+        /// The <c>provider</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("provider")]
+        public string Provider { get; set; } = default!;
+
+        /// <summary>
+        /// The <c>name</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("name")]
+        public string Name { get; set; } = default!;
+
+        /// <summary>
+        /// The <c>version</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("version")]
+        public string Version { get; set; } = default!;
+
+        /// <summary>
+        /// The <c>data</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("data")]
+        public string? Data { get; set; }
 
         /// <summary>
         /// Fields returned by the API that this SDK version does not model yet.
@@ -18811,12 +18867,16 @@ namespace FreeAstroApi.Models
         public bool? Chiron { get; set; }
 
         /// <summary>
+        /// Include Chiron's Invisible Door (PI, Castanier's porte invisible): the directed zodiacal midpoint from Uranus to Saturn, Uranus + ((Saturn - Uranus) mod 360) / 2. Returned in planets[] with id 'chiron_invisible_door' and used in aspects. Also accepted in include_features as 'pi'.
+        ///
         /// Default: <c>false</c>.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("chiron_invisible_door")]
         public bool? ChironInvisibleDoor { get; set; }
 
         /// <summary>
+        /// Include Chiron's Visible Door (PV, Castanier's porte visible): the point opposite the Invisible Door (PI + 180 degrees). Returned in planets[] with id 'chiron_visible_door' and used in aspects. Also accepted in include_features as 'pv'.
+        ///
         /// Default: <c>false</c>.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("chiron_visible_door")]
@@ -18939,7 +18999,7 @@ namespace FreeAstroApi.Models
         public global::System.Collections.Generic.List<string>? FixedStarPacks { get; set; }
 
         /// <summary>
-        /// The <c>include_features</c> field.
+        /// Extra bodies and points to add to planets[], as an alternative to the boolean flags. Accepts: lilith, true_lilith, chiron, true_node, mean_node, pholus, ceres, pallas, juno, vesta; Chiron's Doors chiron_invisible_door (alias 'pi') and chiron_visible_door (alias 'pv'); Hamburg/Uranian hypotheticals cupido, hades, zeus, kronos, apollon, admetos, vulkanus, poseidon; and the time-dependent points ascendant, mc, vertex, part_of_fortune, which require time_known=true.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("include_features")]
         public global::System.Collections.Generic.List<string>? IncludeFeatures { get; set; }
@@ -32840,12 +32900,16 @@ namespace FreeAstroApi.Models
         public bool? Chiron { get; set; }
 
         /// <summary>
+        /// Include Chiron's Invisible Door (PI, Castanier's porte invisible): the directed zodiacal midpoint from Uranus to Saturn, Uranus + ((Saturn - Uranus) mod 360) / 2. Returned in planets[] with id 'chiron_invisible_door' and used in aspects. Also accepted in include_features as 'pi'.
+        ///
         /// Default: <c>false</c>.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("chiron_invisible_door")]
         public bool? ChironInvisibleDoor { get; set; }
 
         /// <summary>
+        /// Include Chiron's Visible Door (PV, Castanier's porte visible): the point opposite the Invisible Door (PI + 180 degrees). Returned in planets[] with id 'chiron_visible_door' and used in aspects. Also accepted in include_features as 'pv'.
+        ///
         /// Default: <c>false</c>.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("chiron_visible_door")]
@@ -32968,7 +33032,7 @@ namespace FreeAstroApi.Models
         public global::System.Collections.Generic.List<string>? FixedStarPacks { get; set; }
 
         /// <summary>
-        /// The <c>include_features</c> field.
+        /// Extra bodies and points to add to planets[], as an alternative to the boolean flags. Accepts: lilith, true_lilith, chiron, true_node, mean_node, pholus, ceres, pallas, juno, vesta; Chiron's Doors chiron_invisible_door (alias 'pi') and chiron_visible_door (alias 'pv'); Hamburg/Uranian hypotheticals cupido, hades, zeus, kronos, apollon, admetos, vulkanus, poseidon; and the time-dependent points ascendant, mc, vertex, part_of_fortune, which require time_known=true.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("include_features")]
         public global::System.Collections.Generic.List<string>? IncludeFeatures { get; set; }
@@ -34018,12 +34082,16 @@ namespace FreeAstroApi.Models
         public bool? Chiron { get; set; }
 
         /// <summary>
+        /// Include Chiron's Invisible Door (PI, Castanier's porte invisible): the directed zodiacal midpoint from Uranus to Saturn, Uranus + ((Saturn - Uranus) mod 360) / 2. Returned in planets[] with id 'chiron_invisible_door' and used in aspects. Also accepted in include_features as 'pi'.
+        ///
         /// Default: <c>false</c>.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("chiron_invisible_door")]
         public bool? ChironInvisibleDoor { get; set; }
 
         /// <summary>
+        /// Include Chiron's Visible Door (PV, Castanier's porte visible): the point opposite the Invisible Door (PI + 180 degrees). Returned in planets[] with id 'chiron_visible_door' and used in aspects. Also accepted in include_features as 'pv'.
+        ///
         /// Default: <c>false</c>.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("chiron_visible_door")]
@@ -34146,7 +34214,7 @@ namespace FreeAstroApi.Models
         public global::System.Collections.Generic.List<string>? FixedStarPacks { get; set; }
 
         /// <summary>
-        /// The <c>include_features</c> field.
+        /// Extra bodies and points to add to planets[], as an alternative to the boolean flags. Accepts: lilith, true_lilith, chiron, true_node, mean_node, pholus, ceres, pallas, juno, vesta; Chiron's Doors chiron_invisible_door (alias 'pi') and chiron_visible_door (alias 'pv'); Hamburg/Uranian hypotheticals cupido, hades, zeus, kronos, apollon, admetos, vulkanus, poseidon; and the time-dependent points ascendant, mc, vertex, part_of_fortune, which require time_known=true.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("include_features")]
         public global::System.Collections.Generic.List<string>? IncludeFeatures { get; set; }
@@ -46918,6 +46986,12 @@ namespace FreeAstroApi.Models
         public int GeneratedFactCount { get; set; }
 
         /// <summary>
+        /// The <c>ephemeris</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("ephemeris")]
+        public global::FreeAstroApi.Models.EphemerisInfo? Ephemeris { get; set; }
+
+        /// <summary>
         /// Fields returned by the API that this SDK version does not model yet.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -47570,6 +47644,12 @@ namespace FreeAstroApi.Models
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("resolved_time")]
         public global::System.Collections.Generic.Dictionary<string, object?>? ResolvedTime { get; set; }
+
+        /// <summary>
+        /// The <c>ephemeris</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("ephemeris")]
+        public global::FreeAstroApi.Models.EphemerisInfo? Ephemeris { get; set; }
 
         /// <summary>
         /// Fields returned by the API that this SDK version does not model yet.
@@ -48226,6 +48306,12 @@ namespace FreeAstroApi.Models
         public global::System.Collections.Generic.Dictionary<string, object?>? ResolvedTime { get; set; }
 
         /// <summary>
+        /// The <c>ephemeris</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("ephemeris")]
+        public global::FreeAstroApi.Models.EphemerisInfo? Ephemeris { get; set; }
+
+        /// <summary>
         /// The <c>chart_id</c> field.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("chart_id")]
@@ -48338,6 +48424,12 @@ namespace FreeAstroApi.Models
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("resolved_time")]
         public global::System.Collections.Generic.Dictionary<string, object?>? ResolvedTime { get; set; }
+
+        /// <summary>
+        /// The <c>ephemeris</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("ephemeris")]
+        public global::FreeAstroApi.Models.EphemerisInfo? Ephemeris { get; set; }
 
         /// <summary>
         /// Fields returned by the API that this SDK version does not model yet.
@@ -49051,7 +49143,7 @@ namespace FreeAstroApi.Models
         /// The <c>house</c> field.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("house")]
-        public int House { get; set; }
+        public int? House { get; set; }
 
         /// <summary>
         /// The <c>retrograde</c> field.
@@ -49484,6 +49576,12 @@ namespace FreeAstroApi.Models
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("timezone_used")]
         public string TimezoneUsed { get; set; } = default!;
+
+        /// <summary>
+        /// The <c>ephemeris</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("ephemeris")]
+        public global::FreeAstroApi.Models.EphemerisInfo? Ephemeris { get; set; }
 
         /// <summary>
         /// The <c>requested_divisions</c> field.
