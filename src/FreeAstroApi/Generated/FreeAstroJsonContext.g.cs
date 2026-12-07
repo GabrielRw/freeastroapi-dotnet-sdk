@@ -323,6 +323,7 @@ namespace FreeAstroApi.Serialization
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FreeAstroApi.Models.EphemerisDisplayMotionMarkers))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FreeAstroApi.Models.EphemerisGetParams))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FreeAstroApi.Models.EphemerisGridCell))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FreeAstroApi.Models.EphemerisInfo))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FreeAstroApi.Models.EphemerisMeta))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FreeAstroApi.Models.EphemerisRawRow))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FreeAstroApi.Models.EphemerisRequest))]

@@ -353,25 +353,36 @@ namespace FreeAstroApi.Models
     public sealed partial class HoroscopeDailyBulkParams
     {
         /// <summary>
+        /// YYYY-MM-DD or 'today'
+        ///
         /// Default: <c>today</c>.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("date")]
         public string? Date { get; set; }
 
         /// <summary>
+        /// Timezone (deprecated, use tz_str)
+        ///
         /// Default: <c>UTC</c>.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("timezone")]
         public string? Timezone { get; set; }
 
         /// <summary>
-        /// The <c>tz_str</c> query parameter.
+        /// Timezone string (e.g. 'Europe/Paris' or 'AUTO'). Default: AUTO
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("tz_str")]
         public string? TzStr { get; set; }
 
         /// <summary>
-        /// Default: <c>en</c>.
+        /// Interpretation language. Supported: en, fr, it, hi, ar. Default: en
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("lang")]
+        public string? Lang { get; set; }
+
+        /// <summary>
+        /// Deprecated alias for lang
+        /// Deprecated.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("locale")]
         public string? Locale { get; set; }
@@ -381,6 +392,7 @@ namespace FreeAstroApi.Models
             query.Add("date", Date);
             query.Add("timezone", Timezone);
             query.Add("tz_str", TzStr);
+            query.Add("lang", Lang);
             query.Add("locale", Locale);
         }
     }
@@ -419,7 +431,7 @@ namespace FreeAstroApi.Models
         public string? TzStr { get; set; }
 
         /// <summary>
-        /// Interpretation language. Supported: en, fr, it, hi. Default: en
+        /// Interpretation language. Supported: en, fr, it, hi, ar. Default: en
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("lang")]
         public string? Lang { get; set; }
@@ -1214,7 +1226,7 @@ namespace FreeAstroApi.Models
         public string? TzStr { get; set; }
 
         /// <summary>
-        /// Interpretation language. Supported: en, fr, it, hi. Default: en
+        /// Interpretation language. Supported: en, fr, it, hi, ar. Default: en
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("lang")]
         public string? Lang { get; set; }
@@ -1548,7 +1560,7 @@ namespace FreeAstroApi.Models
         public string? TzStr { get; set; }
 
         /// <summary>
-        /// Interpretation language. Supported: en, fr, it, hi. Default: en
+        /// Interpretation language. Supported: en, fr, it, hi, ar. Default: en
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("lang")]
         public string? Lang { get; set; }
