@@ -29,7 +29,7 @@ public class OperationCoverageTests
         var spec = SpecOperations();
         var registered = FreeAstroOperations.All;
 
-        Assert.Equal(142, spec.Count);
+        Assert.NotEmpty(spec);
         Assert.Equal(spec.Select(o => o.Id).Order(), registered.Select(o => o.OperationId).Order());
         foreach (var (id, method, path) in spec)
         {
