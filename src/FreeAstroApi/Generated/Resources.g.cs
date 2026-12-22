@@ -65,7 +65,7 @@ namespace FreeAstroApi
         public global::FreeAstroApi.Resources.TransitsResource Transits { get; private set; } = default!;
 
         /// <summary>
-        /// <c>vedic</c> operations (36 operations).
+        /// <c>vedic</c> operations (38 operations).
         /// </summary>
         public global::FreeAstroApi.Resources.VedicResource Vedic { get; private set; } = default!;
 
@@ -1601,7 +1601,7 @@ namespace FreeAstroApi.Resources
     }
 
     /// <summary>
-    /// <c>vedic</c> operations (36 operations).
+    /// <c>vedic</c> operations (38 operations).
     /// </summary>
     public sealed partial class VedicResource
     {
@@ -2059,6 +2059,50 @@ namespace FreeAstroApi.Resources
             var request = new global::FreeAstroApi.Internal.FreeAstroRequest("POST", "/api/v2/vedic/kp", "application/json", "v2_vedic_kp");
             request.SetJsonBody(body);
             return _transport.SendJsonAsync<global::FreeAstroApi.Models.KPChartResponse>(request, options, cancellationToken);
+        }
+
+        /// <summary>
+        /// Get KP Horary Chart from a 1-249 Number (v2)
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// Return a Krishnamurti Paddhati horary (Prashna) chart.
+        /// </para>
+        /// <para><c>POST /api/v2/vedic/kp/horary</c> (operation <c>v2_vedic_kp_horary</c>).</para>
+        /// </remarks>
+        /// <param name="body">The request body.</param>
+        /// <param name="options">Per-request options: headers, idempotency key, timeout and retries.</param>
+        /// <param name="cancellationToken">A token that cancels the request.</param>
+        /// <returns>The deserialized <c>KPHoraryResponse</c> response.</returns>
+        /// <exception cref="global::FreeAstroApi.FreeAstroApiException">The API returned an error status code.</exception>
+        /// <exception cref="global::FreeAstroApi.FreeAstroNetworkException">The API could not be reached or timed out.</exception>
+        public global::System.Threading.Tasks.Task<global::FreeAstroApi.Models.KPHoraryResponse> KpHoraryAsync(global::FreeAstroApi.Models.KPHoraryRequest body, global::FreeAstroApi.RequestOptions? options = null, global::System.Threading.CancellationToken cancellationToken = default)
+        {
+            global::FreeAstroApi.Internal.Guard.NotNull(body, nameof(body));
+            var request = new global::FreeAstroApi.Internal.FreeAstroRequest("POST", "/api/v2/vedic/kp/horary", "application/json", "v2_vedic_kp_horary");
+            request.SetJsonBody(body);
+            return _transport.SendJsonAsync<global::FreeAstroApi.Models.KPHoraryResponse>(request, options, cancellationToken);
+        }
+
+        /// <summary>
+        /// List the 249 KP Horary Numbers (v2)
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// Return the 249 KP horary divisions: 243 subs, with the six subs that
+        /// straddle a sign boundary split in two.
+        /// </para>
+        /// <para><c>GET /api/v2/vedic/kp/horary/table</c> (operation <c>v2_vedic_kp_horary_table</c>).</para>
+        /// </remarks>
+        /// <param name="options">Per-request options: headers, idempotency key, timeout and retries.</param>
+        /// <param name="cancellationToken">A token that cancels the request.</param>
+        /// <returns>The deserialized <c>KPHoraryTableResponse</c> response.</returns>
+        /// <exception cref="global::FreeAstroApi.FreeAstroApiException">The API returned an error status code.</exception>
+        /// <exception cref="global::FreeAstroApi.FreeAstroNetworkException">The API could not be reached or timed out.</exception>
+        public global::System.Threading.Tasks.Task<global::FreeAstroApi.Models.KPHoraryTableResponse> KpHoraryTableAsync(global::FreeAstroApi.RequestOptions? options = null, global::System.Threading.CancellationToken cancellationToken = default)
+        {
+            var request = new global::FreeAstroApi.Internal.FreeAstroRequest("GET", "/api/v2/vedic/kp/horary/table", "application/json", "v2_vedic_kp_horary_table");
+            return _transport.SendJsonAsync<global::FreeAstroApi.Models.KPHoraryTableResponse>(request, options, cancellationToken);
         }
 
         /// <summary>

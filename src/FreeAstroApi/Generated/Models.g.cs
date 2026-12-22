@@ -4801,6 +4801,14 @@ namespace FreeAstroApi.Models
         public int Minute { get; set; }
 
         /// <summary>
+        /// Second of birth (0-59)
+        ///
+        /// Default: <c>0</c>.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("second")]
+        public int? Second { get; set; }
+
+        /// <summary>
         /// City name (optional)
         ///
         /// Default: <c></c>.
@@ -10355,6 +10363,12 @@ namespace FreeAstroApi.Models
         public string TimezoneUsed { get; set; } = default!;
 
         /// <summary>
+        /// The <c>ephemeris</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("ephemeris")]
+        public global::FreeAstroApi.Models.EphemerisInfo? Ephemeris { get; set; }
+
+        /// <summary>
         /// Fields returned by the API that this SDK version does not model yet.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -14653,6 +14667,12 @@ namespace FreeAstroApi.Models
         public string TimezoneUsed { get; set; } = default!;
 
         /// <summary>
+        /// The <c>ephemeris</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("ephemeris")]
+        public global::FreeAstroApi.Models.EphemerisInfo? Ephemeris { get; set; }
+
+        /// <summary>
         /// The <c>system</c> field.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("system")]
@@ -14717,6 +14737,14 @@ namespace FreeAstroApi.Models
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("minute")]
         public int Minute { get; set; }
+
+        /// <summary>
+        /// Second of birth (0-59)
+        ///
+        /// Default: <c>0</c>.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("second")]
+        public int? Second { get; set; }
 
         /// <summary>
         /// City name (optional)
@@ -14909,6 +14937,14 @@ namespace FreeAstroApi.Models
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("dasha_mode")]
         public string? DashaMode { get; set; }
+
+        /// <summary>
+        /// date: calendar-date boundaries (default). datetime: exact boundary instants from the unrounded Moon and 365.25-day years, added as start_datetime/end_datetime in UTC (requires dasha_mode=classical).
+        ///
+        /// Allowed values: <c>date</c>, <c>datetime</c>. Default: <c>date</c>.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("boundary_precision")]
+        public string? BoundaryPrecision { get; set; }
 
         /// <summary>
         /// Fields returned by the API that this SDK version does not model yet.
@@ -16109,6 +16145,42 @@ namespace FreeAstroApi.Models
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("station")]
         public bool Station { get; set; }
+
+        /// <summary>
+        /// Fields returned by the API that this SDK version does not model yet.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonExtensionData]
+        public global::System.Collections.Generic.Dictionary<string, global::System.Text.Json.JsonElement>? AdditionalProperties { get; set; }
+    }
+
+    /// <summary>
+    /// Ephemeris engine that computed a response (calculation provenance).
+    /// </summary>
+    public partial class EphemerisInfo
+    {
+        /// <summary>
+        /// The <c>provider</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("provider")]
+        public string Provider { get; set; } = default!;
+
+        /// <summary>
+        /// The <c>name</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("name")]
+        public string Name { get; set; } = default!;
+
+        /// <summary>
+        /// The <c>version</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("version")]
+        public string Version { get; set; } = default!;
+
+        /// <summary>
+        /// The <c>data</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("data")]
+        public string? Data { get; set; }
 
         /// <summary>
         /// Fields returned by the API that this SDK version does not model yet.
@@ -18721,6 +18793,8 @@ namespace FreeAstroApi.Models
         public string? Format { get; set; }
 
         /// <summary>
+        /// Label language for chart data (planet, sign, aspect, house and angle names): en, tr, fr, es, ru, vi, pt or ar. Regional forms such as 'ar-SA' are accepted. Also sets the interpretation language (translated interpretations require style='improved').
+        ///
         /// Default: <c>en</c>.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("lang")]
@@ -18811,12 +18885,16 @@ namespace FreeAstroApi.Models
         public bool? Chiron { get; set; }
 
         /// <summary>
+        /// Include Chiron's Invisible Door (PI, Castanier's porte invisible): the directed zodiacal midpoint from Uranus to Saturn, Uranus + ((Saturn - Uranus) mod 360) / 2. Returned in planets[] with id 'chiron_invisible_door' and used in aspects. Also accepted in include_features as 'pi'.
+        ///
         /// Default: <c>false</c>.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("chiron_invisible_door")]
         public bool? ChironInvisibleDoor { get; set; }
 
         /// <summary>
+        /// Include Chiron's Visible Door (PV, Castanier's porte visible): the point opposite the Invisible Door (PI + 180 degrees). Returned in planets[] with id 'chiron_visible_door' and used in aspects. Also accepted in include_features as 'pv'.
+        ///
         /// Default: <c>false</c>.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("chiron_visible_door")]
@@ -18939,7 +19017,7 @@ namespace FreeAstroApi.Models
         public global::System.Collections.Generic.List<string>? FixedStarPacks { get; set; }
 
         /// <summary>
-        /// The <c>include_features</c> field.
+        /// Extra bodies and points to add to planets[], as an alternative to the boolean flags. Accepts: lilith, true_lilith, chiron, true_node, mean_node, pholus, ceres, pallas, juno, vesta; Chiron's Doors chiron_invisible_door (alias 'pi') and chiron_visible_door (alias 'pv'); Hamburg/Uranian hypotheticals cupido, hades, zeus, kronos, apollon, admetos, vulkanus, poseidon; and the time-dependent points ascendant, mc, vertex, part_of_fortune, which require time_known=true.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("include_features")]
         public global::System.Collections.Generic.List<string>? IncludeFeatures { get; set; }
@@ -26227,6 +26305,550 @@ namespace FreeAstroApi.Models
     }
 
     /// <summary>
+    /// The <c>KPHoraryDivision</c> schema.
+    /// </summary>
+    public partial class KPHoraryDivision
+    {
+        /// <summary>
+        /// The <c>number</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("number")]
+        public int Number { get; set; }
+
+        /// <summary>
+        /// The <c>start_degree</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("start_degree")]
+        public double StartDegree { get; set; }
+
+        /// <summary>
+        /// The <c>end_degree</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("end_degree")]
+        public double EndDegree { get; set; }
+
+        /// <summary>
+        /// The <c>span_degrees</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("span_degrees")]
+        public double SpanDegrees { get; set; }
+
+        /// <summary>
+        /// The <c>sign</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("sign")]
+        public string Sign { get; set; } = default!;
+
+        /// <summary>
+        /// The <c>sign_id</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("sign_id")]
+        public int SignId { get; set; }
+
+        /// <summary>
+        /// The <c>start_degree_in_sign</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("start_degree_in_sign")]
+        public double StartDegreeInSign { get; set; }
+
+        /// <summary>
+        /// The <c>start_dms</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("start_dms")]
+        public string StartDms { get; set; } = default!;
+
+        /// <summary>
+        /// The <c>sign_lord</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("sign_lord")]
+        public string SignLord { get; set; } = default!;
+
+        /// <summary>
+        /// The <c>nakshatra</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("nakshatra")]
+        public string Nakshatra { get; set; } = default!;
+
+        /// <summary>
+        /// The <c>nakshatra_id</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("nakshatra_id")]
+        public int NakshatraId { get; set; }
+
+        /// <summary>
+        /// The <c>star_lord</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("star_lord")]
+        public string StarLord { get; set; } = default!;
+
+        /// <summary>
+        /// The <c>sub_lord</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("sub_lord")]
+        public string SubLord { get; set; } = default!;
+
+        /// <summary>
+        /// The <c>split_at_sign_boundary</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("split_at_sign_boundary")]
+        public bool SplitAtSignBoundary { get; set; }
+
+        /// <summary>
+        /// Fields returned by the API that this SDK version does not model yet.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonExtensionData]
+        public global::System.Collections.Generic.Dictionary<string, global::System.Text.Json.JsonElement>? AdditionalProperties { get; set; }
+    }
+
+    /// <summary>
+    /// The <c>KPHoraryInfo</c> schema.
+    /// </summary>
+    public partial class KPHoraryInfo
+    {
+        /// <summary>
+        /// The <c>number</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("number")]
+        public int Number { get; set; }
+
+        /// <summary>
+        /// The <c>division</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("division")]
+        public global::FreeAstroApi.Models.KPHoraryDivision Division { get; set; } = default!;
+
+        /// <summary>
+        /// The <c>ascendant_point</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("ascendant_point")]
+        public string AscendantPoint { get; set; } = default!;
+
+        /// <summary>
+        /// The <c>ascendant_policy</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("ascendant_policy")]
+        public string AscendantPolicy { get; set; } = default!;
+
+        /// <summary>
+        /// The <c>ascendant_degree</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("ascendant_degree")]
+        public double AscendantDegree { get; set; }
+
+        /// <summary>
+        /// The <c>cusp_method</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("cusp_method")]
+        public string CuspMethod { get; set; } = default!;
+
+        /// <summary>
+        /// Fields returned by the API that this SDK version does not model yet.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonExtensionData]
+        public global::System.Collections.Generic.Dictionary<string, global::System.Text.Json.JsonElement>? AdditionalProperties { get; set; }
+    }
+
+    /// <summary>
+    /// The <c>KPHoraryMetadata</c> schema.
+    /// </summary>
+    public partial class KPHoraryMetadata
+    {
+        /// <summary>
+        /// The <c>endpoint_version</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("endpoint_version")]
+        public string EndpointVersion { get; set; } = default!;
+
+        /// <summary>
+        /// The <c>ruleset_version</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("ruleset_version")]
+        public string RulesetVersion { get; set; } = default!;
+
+        /// <summary>
+        /// The <c>calculation_engine</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("calculation_engine")]
+        public string CalculationEngine { get; set; } = default!;
+
+        /// <summary>
+        /// The <c>planet_position_policy</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("planet_position_policy")]
+        public string PlanetPositionPolicy { get; set; } = default!;
+
+        /// <summary>
+        /// The <c>ayanamsha</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("ayanamsha")]
+        public string Ayanamsha { get; set; } = default!;
+
+        /// <summary>
+        /// The <c>house_system</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("house_system")]
+        public string HouseSystem { get; set; } = default!;
+
+        /// <summary>
+        /// The <c>house_code</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("house_code")]
+        public string HouseCode { get; set; } = default!;
+
+        /// <summary>
+        /// The <c>node_type</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("node_type")]
+        public string NodeType { get; set; } = default!;
+
+        /// <summary>
+        /// The <c>timezone_used</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("timezone_used")]
+        public string TimezoneUsed { get; set; } = default!;
+
+        /// <summary>
+        /// The <c>julian_day_ut</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("julian_day_ut")]
+        public double JulianDayUt { get; set; }
+
+        /// <summary>
+        /// The <c>subdivision_basis</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("subdivision_basis")]
+        public string SubdivisionBasis { get; set; } = default!;
+
+        /// <summary>
+        /// The <c>subdivision_boundary_policy</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("subdivision_boundary_policy")]
+        public string SubdivisionBoundaryPolicy { get; set; } = default!;
+
+        /// <summary>
+        /// The <c>significator_policy</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("significator_policy")]
+        public string SignificatorPolicy { get; set; } = default!;
+
+        /// <summary>
+        /// The <c>node_policy</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("node_policy")]
+        public string NodePolicy { get; set; } = default!;
+
+        /// <summary>
+        /// The <c>horary_ascendant_policy</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("horary_ascendant_policy")]
+        public string HoraryAscendantPolicy { get; set; } = default!;
+
+        /// <summary>
+        /// The <c>horary_solver</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("horary_solver")]
+        public global::FreeAstroApi.Models.KPHorarySolver HorarySolver { get; set; } = default!;
+
+        /// <summary>
+        /// Fields returned by the API that this SDK version does not model yet.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonExtensionData]
+        public global::System.Collections.Generic.Dictionary<string, global::System.Text.Json.JsonElement>? AdditionalProperties { get; set; }
+    }
+
+    /// <summary>
+    /// The <c>KPHoraryRequest</c> schema.
+    /// </summary>
+    public partial class KPHoraryRequest
+    {
+        /// <summary>
+        /// Year the question was asked (0-2399; 0 = 1 BCE)
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("year")]
+        public int Year { get; set; }
+
+        /// <summary>
+        /// Month the question was asked (1-12)
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("month")]
+        public int Month { get; set; }
+
+        /// <summary>
+        /// Day the question was asked (1-31)
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("day")]
+        public int Day { get; set; }
+
+        /// <summary>
+        /// Hour the question was asked (0-23)
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("hour")]
+        public int Hour { get; set; }
+
+        /// <summary>
+        /// Minute the question was asked (0-59)
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("minute")]
+        public int Minute { get; set; }
+
+        /// <summary>
+        /// Second the question was asked (0-59)
+        ///
+        /// Default: <c>0</c>.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("second")]
+        public int? Second { get; set; }
+
+        /// <summary>
+        /// Place where the question was asked (optional if lat/lng are given)
+        ///
+        /// Default: <c></c>.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("city")]
+        public string? City { get; set; }
+
+        /// <summary>
+        /// Latitude
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("lat")]
+        public double? Lat { get; set; }
+
+        /// <summary>
+        /// Longitude
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("lng")]
+        public double? Lng { get; set; }
+
+        /// <summary>
+        /// Timezone: AUTO, LMT, or standard (e.g. Europe/Berlin)
+        ///
+        /// Default: <c>AUTO</c>.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("tz_str")]
+        public string? TzStr { get; set; }
+
+        /// <summary>
+        /// KP endpoint invariant. Uses the Krishnamurti (KP) ayanamsha.
+        ///
+        /// Always <c>kp</c>. Default: <c>kp</c>.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("ayanamsha")]
+        public string? Ayanamsha { get; set; }
+
+        /// <summary>
+        /// KP endpoint invariant. Uses sidereal Placidus house cusps, computed for the horary Ascendant at the question latitude. Unavailable beyond about 66 degrees latitude.
+        ///
+        /// Always <c>placidus</c>. Default: <c>placidus</c>.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("house_system")]
+        public string? HouseSystem { get; set; }
+
+        /// <summary>
+        /// Node type (mean/true)
+        ///
+        /// Default: <c>mean</c>.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("node_type")]
+        public string? NodeType { get; set; }
+
+        /// <summary>
+        /// Date used to mark the active dasha periods. Defaults to the local date of the question.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("reference_date")]
+        public string? ReferenceDate { get; set; }
+
+        /// <summary>
+        /// KP horary number chosen by the querent (1-249). It fixes the Ascendant at the start degree of the matching KP sub; see GET /api/v2/vedic/kp/horary/table.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("horary_number")]
+        public int HoraryNumber { get; set; }
+
+        /// <summary>
+        /// Vimshottari depth from the question-moment Moon: 1=Maha, 2=+Antar, 3=+Pratyantar.
+        ///
+        /// Default: <c>3</c>.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("dasha_levels")]
+        public int? DashaLevels { get; set; }
+
+        /// <summary>
+        /// Where the number places the Ascendant inside its KP sub: 'start' (traditional 249 tables and most KP software) or 'mid' (middle of the sub, used by some software).
+        ///
+        /// Allowed values: <c>start</c>, <c>mid</c>. Default: <c>start</c>.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("ascendant_point")]
+        public string? AscendantPoint { get; set; }
+
+        /// <summary>
+        /// Fields returned by the API that this SDK version does not model yet.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonExtensionData]
+        public global::System.Collections.Generic.Dictionary<string, global::System.Text.Json.JsonElement>? AdditionalProperties { get; set; }
+    }
+
+    /// <summary>
+    /// The <c>KPHoraryResponse</c> schema.
+    /// </summary>
+    public partial class KPHoraryResponse
+    {
+        /// <summary>
+        /// The <c>system</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("system")]
+        public global::FreeAstroApi.Models.KPSystem System { get; set; } = default!;
+
+        /// <summary>
+        /// The <c>horary</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("horary")]
+        public global::FreeAstroApi.Models.KPHoraryInfo Horary { get; set; } = default!;
+
+        /// <summary>
+        /// The <c>question</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("question")]
+        public global::FreeAstroApi.Models.KPBirthContext Question { get; set; } = default!;
+
+        /// <summary>
+        /// The <c>ayanamsha</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("ayanamsha")]
+        public global::FreeAstroApi.Models.KPAyanamsha Ayanamsha { get; set; } = default!;
+
+        /// <summary>
+        /// The <c>angles</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("angles")]
+        public global::FreeAstroApi.Models.KPAngles Angles { get; set; } = default!;
+
+        /// <summary>
+        /// The <c>ascendant</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("ascendant")]
+        public global::FreeAstroApi.Models.KPAscendant Ascendant { get; set; } = default!;
+
+        /// <summary>
+        /// The <c>planets</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("planets")]
+        public global::System.Collections.Generic.List<global::FreeAstroApi.Models.KPPlanet> Planets { get; set; } = new();
+
+        /// <summary>
+        /// The <c>cusps</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("cusps")]
+        public global::System.Collections.Generic.List<global::FreeAstroApi.Models.KPCusp> Cusps { get; set; } = new();
+
+        /// <summary>
+        /// The <c>cuspal_sub_lord_table</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("cuspal_sub_lord_table")]
+        public global::System.Collections.Generic.List<global::FreeAstroApi.Models.KPCuspalSubLordRow> CuspalSubLordTable { get; set; } = new();
+
+        /// <summary>
+        /// The <c>planet_significators</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("planet_significators")]
+        public global::System.Collections.Generic.List<global::FreeAstroApi.Models.KPPlanetSignificator> PlanetSignificators { get; set; } = new();
+
+        /// <summary>
+        /// The <c>house_significators</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("house_significators")]
+        public global::System.Collections.Generic.List<global::FreeAstroApi.Models.KPHouseSignificator> HouseSignificators { get; set; } = new();
+
+        /// <summary>
+        /// The <c>ruling_planets</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("ruling_planets")]
+        public global::FreeAstroApi.Models.KPRulingPlanets RulingPlanets { get; set; } = default!;
+
+        /// <summary>
+        /// Vimshottari dasha from the Moon at the question moment. It keeps the /kp dasha shape, so birth_balance is the balance running at the question moment.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("dasha")]
+        public global::FreeAstroApi.Models.KPDashaResponse Dasha { get; set; } = default!;
+
+        /// <summary>
+        /// The <c>metadata</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("metadata")]
+        public global::FreeAstroApi.Models.KPHoraryMetadata Metadata { get; set; } = default!;
+
+        /// <summary>
+        /// Fields returned by the API that this SDK version does not model yet.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonExtensionData]
+        public global::System.Collections.Generic.Dictionary<string, global::System.Text.Json.JsonElement>? AdditionalProperties { get; set; }
+    }
+
+    /// <summary>
+    /// The <c>KPHorarySolver</c> schema.
+    /// </summary>
+    public partial class KPHorarySolver
+    {
+        /// <summary>
+        /// The <c>true_obliquity_degrees</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("true_obliquity_degrees")]
+        public double TrueObliquityDegrees { get; set; }
+
+        /// <summary>
+        /// The <c>true_ayanamsha_degrees</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("true_ayanamsha_degrees")]
+        public double TrueAyanamshaDegrees { get; set; }
+
+        /// <summary>
+        /// The <c>tropical_ascendant_degrees</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("tropical_ascendant_degrees")]
+        public double TropicalAscendantDegrees { get; set; }
+
+        /// <summary>
+        /// The <c>ascendant_residual_arcseconds</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("ascendant_residual_arcseconds")]
+        public double AscendantResidualArcseconds { get; set; }
+
+        /// <summary>
+        /// Fields returned by the API that this SDK version does not model yet.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonExtensionData]
+        public global::System.Collections.Generic.Dictionary<string, global::System.Text.Json.JsonElement>? AdditionalProperties { get; set; }
+    }
+
+    /// <summary>
+    /// The <c>KPHoraryTableResponse</c> schema.
+    /// </summary>
+    public partial class KPHoraryTableResponse
+    {
+        /// <summary>
+        /// The <c>count</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("count")]
+        public int Count { get; set; }
+
+        /// <summary>
+        /// Ascendant placement used when a horary request omits ascendant_point.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("default_ascendant_point")]
+        public string DefaultAscendantPoint { get; set; } = default!;
+
+        /// <summary>
+        /// The <c>divisions</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("divisions")]
+        public global::System.Collections.Generic.List<global::FreeAstroApi.Models.KPHoraryDivision> Divisions { get; set; } = new();
+
+        /// <summary>
+        /// Fields returned by the API that this SDK version does not model yet.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonExtensionData]
+        public global::System.Collections.Generic.Dictionary<string, global::System.Text.Json.JsonElement>? AdditionalProperties { get; set; }
+    }
+
+    /// <summary>
     /// The <c>KPHouseSignificator</c> schema.
     /// </summary>
     public partial class KPHouseSignificator
@@ -26674,6 +27296,12 @@ namespace FreeAstroApi.Models
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("day_lord")]
         public string DayLord { get; set; } = default!;
+
+        /// <summary>
+        /// Local sunrise that opened the Vedic day used for day_lord. Omitted when the Sun did not rise (polar night or midnight sun) and the civil weekday was used instead.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("day_start")]
+        public string? DayStart { get; set; }
 
         /// <summary>
         /// The <c>ascendant</c> field.
@@ -32750,6 +33378,8 @@ namespace FreeAstroApi.Models
         public string? Format { get; set; }
 
         /// <summary>
+        /// Label language for chart data (planet, sign, aspect, house and angle names): en, tr, fr, es, ru, vi, pt or ar. Regional forms such as 'ar-SA' are accepted. Also sets the interpretation language (translated interpretations require style='improved').
+        ///
         /// Default: <c>en</c>.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("lang")]
@@ -32840,12 +33470,16 @@ namespace FreeAstroApi.Models
         public bool? Chiron { get; set; }
 
         /// <summary>
+        /// Include Chiron's Invisible Door (PI, Castanier's porte invisible): the directed zodiacal midpoint from Uranus to Saturn, Uranus + ((Saturn - Uranus) mod 360) / 2. Returned in planets[] with id 'chiron_invisible_door' and used in aspects. Also accepted in include_features as 'pi'.
+        ///
         /// Default: <c>false</c>.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("chiron_invisible_door")]
         public bool? ChironInvisibleDoor { get; set; }
 
         /// <summary>
+        /// Include Chiron's Visible Door (PV, Castanier's porte visible): the point opposite the Invisible Door (PI + 180 degrees). Returned in planets[] with id 'chiron_visible_door' and used in aspects. Also accepted in include_features as 'pv'.
+        ///
         /// Default: <c>false</c>.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("chiron_visible_door")]
@@ -32968,7 +33602,7 @@ namespace FreeAstroApi.Models
         public global::System.Collections.Generic.List<string>? FixedStarPacks { get; set; }
 
         /// <summary>
-        /// The <c>include_features</c> field.
+        /// Extra bodies and points to add to planets[], as an alternative to the boolean flags. Accepts: lilith, true_lilith, chiron, true_node, mean_node, pholus, ceres, pallas, juno, vesta; Chiron's Doors chiron_invisible_door (alias 'pi') and chiron_visible_door (alias 'pv'); Hamburg/Uranian hypotheticals cupido, hades, zeus, kronos, apollon, admetos, vulkanus, poseidon; and the time-dependent points ascendant, mc, vertex, part_of_fortune, which require time_known=true.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("include_features")]
         public global::System.Collections.Generic.List<string>? IncludeFeatures { get; set; }
@@ -33928,6 +34562,8 @@ namespace FreeAstroApi.Models
         public string? Format { get; set; }
 
         /// <summary>
+        /// Label language for chart data (planet, sign, aspect, house and angle names): en, tr, fr, es, ru, vi, pt or ar. Regional forms such as 'ar-SA' are accepted. Also sets the interpretation language (translated interpretations require style='improved').
+        ///
         /// Default: <c>en</c>.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("lang")]
@@ -34018,12 +34654,16 @@ namespace FreeAstroApi.Models
         public bool? Chiron { get; set; }
 
         /// <summary>
+        /// Include Chiron's Invisible Door (PI, Castanier's porte invisible): the directed zodiacal midpoint from Uranus to Saturn, Uranus + ((Saturn - Uranus) mod 360) / 2. Returned in planets[] with id 'chiron_invisible_door' and used in aspects. Also accepted in include_features as 'pi'.
+        ///
         /// Default: <c>false</c>.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("chiron_invisible_door")]
         public bool? ChironInvisibleDoor { get; set; }
 
         /// <summary>
+        /// Include Chiron's Visible Door (PV, Castanier's porte visible): the point opposite the Invisible Door (PI + 180 degrees). Returned in planets[] with id 'chiron_visible_door' and used in aspects. Also accepted in include_features as 'pv'.
+        ///
         /// Default: <c>false</c>.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("chiron_visible_door")]
@@ -34146,7 +34786,7 @@ namespace FreeAstroApi.Models
         public global::System.Collections.Generic.List<string>? FixedStarPacks { get; set; }
 
         /// <summary>
-        /// The <c>include_features</c> field.
+        /// Extra bodies and points to add to planets[], as an alternative to the boolean flags. Accepts: lilith, true_lilith, chiron, true_node, mean_node, pholus, ceres, pallas, juno, vesta; Chiron's Doors chiron_invisible_door (alias 'pi') and chiron_visible_door (alias 'pv'); Hamburg/Uranian hypotheticals cupido, hades, zeus, kronos, apollon, admetos, vulkanus, poseidon; and the time-dependent points ascendant, mc, vertex, part_of_fortune, which require time_known=true.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("include_features")]
         public global::System.Collections.Generic.List<string>? IncludeFeatures { get; set; }
@@ -35686,6 +36326,12 @@ namespace FreeAstroApi.Models
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("minute")]
         public int? Minute { get; set; }
+
+        /// <summary>
+        /// Default: <c>0</c>.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("second")]
+        public int? Second { get; set; }
 
         /// <summary>
         /// Default: <c></c>.
@@ -46918,6 +47564,12 @@ namespace FreeAstroApi.Models
         public int GeneratedFactCount { get; set; }
 
         /// <summary>
+        /// The <c>ephemeris</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("ephemeris")]
+        public global::FreeAstroApi.Models.EphemerisInfo? Ephemeris { get; set; }
+
+        /// <summary>
         /// Fields returned by the API that this SDK version does not model yet.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -47570,6 +48222,12 @@ namespace FreeAstroApi.Models
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("resolved_time")]
         public global::System.Collections.Generic.Dictionary<string, object?>? ResolvedTime { get; set; }
+
+        /// <summary>
+        /// The <c>ephemeris</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("ephemeris")]
+        public global::FreeAstroApi.Models.EphemerisInfo? Ephemeris { get; set; }
 
         /// <summary>
         /// Fields returned by the API that this SDK version does not model yet.
@@ -48226,6 +48884,18 @@ namespace FreeAstroApi.Models
         public global::System.Collections.Generic.Dictionary<string, object?>? ResolvedTime { get; set; }
 
         /// <summary>
+        /// Orbs applied to this response, in degrees: by_aspect (defaults merged with orb_settings), by_category and by_planet overrides, and resolution_order (first match wins).
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("orb_policy")]
+        public global::System.Collections.Generic.Dictionary<string, object?>? OrbPolicy { get; set; }
+
+        /// <summary>
+        /// The <c>ephemeris</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("ephemeris")]
+        public global::FreeAstroApi.Models.EphemerisInfo? Ephemeris { get; set; }
+
+        /// <summary>
         /// The <c>chart_id</c> field.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("chart_id")]
@@ -48338,6 +49008,18 @@ namespace FreeAstroApi.Models
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("resolved_time")]
         public global::System.Collections.Generic.Dictionary<string, object?>? ResolvedTime { get; set; }
+
+        /// <summary>
+        /// Orbs applied to this response, in degrees: by_aspect (defaults merged with orb_settings), by_category and by_planet overrides, and resolution_order (first match wins).
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("orb_policy")]
+        public global::System.Collections.Generic.Dictionary<string, object?>? OrbPolicy { get; set; }
+
+        /// <summary>
+        /// The <c>ephemeris</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("ephemeris")]
+        public global::FreeAstroApi.Models.EphemerisInfo? Ephemeris { get; set; }
 
         /// <summary>
         /// Fields returned by the API that this SDK version does not model yet.
@@ -49051,7 +49733,7 @@ namespace FreeAstroApi.Models
         /// The <c>house</c> field.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("house")]
-        public int House { get; set; }
+        public int? House { get; set; }
 
         /// <summary>
         /// The <c>retrograde</c> field.
@@ -49378,6 +50060,14 @@ namespace FreeAstroApi.Models
         public int Minute { get; set; }
 
         /// <summary>
+        /// Second of birth (0-59)
+        ///
+        /// Default: <c>0</c>.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("second")]
+        public int? Second { get; set; }
+
+        /// <summary>
         /// City name (optional)
         ///
         /// Default: <c></c>.
@@ -49484,6 +50174,12 @@ namespace FreeAstroApi.Models
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("timezone_used")]
         public string TimezoneUsed { get; set; } = default!;
+
+        /// <summary>
+        /// The <c>ephemeris</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("ephemeris")]
+        public global::FreeAstroApi.Models.EphemerisInfo? Ephemeris { get; set; }
 
         /// <summary>
         /// The <c>requested_divisions</c> field.
@@ -50472,6 +51168,14 @@ namespace FreeAstroApi.Models
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("minute")]
         public int Minute { get; set; }
+
+        /// <summary>
+        /// Second of birth (0-59)
+        ///
+        /// Default: <c>0</c>.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("second")]
+        public int? Second { get; set; }
 
         /// <summary>
         /// City name (optional)
@@ -51854,6 +52558,14 @@ namespace FreeAstroApi.Models
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("minute")]
         public int Minute { get; set; }
+
+        /// <summary>
+        /// Second of birth (0-59)
+        ///
+        /// Default: <c>0</c>.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("second")]
+        public int? Second { get; set; }
 
         /// <summary>
         /// City name (optional)
@@ -53684,6 +54396,14 @@ namespace FreeAstroApi.Models
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("minute")]
         public int Minute { get; set; }
+
+        /// <summary>
+        /// Second of birth (0-59)
+        ///
+        /// Default: <c>0</c>.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("second")]
+        public int? Second { get; set; }
 
         /// <summary>
         /// City name (optional)
