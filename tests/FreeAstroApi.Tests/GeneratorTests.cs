@@ -19,7 +19,7 @@ public class GeneratorTests
         {
             Assert.True(content == File.ReadAllText(Path.Combine(dir, name)), $"{name} is out of date; run scripts/generate.sh");
         }
-        Assert.Equal(142, result.OperationCount);
+        Assert.Equal(FreeAstroOperations.All.Count, result.OperationCount);
     }
 
     [Fact]
