@@ -16,7 +16,7 @@ public class ClientTests
         Assert.Equal(TestClients.ApiKey, request.Headers["x-api-key"]);
         Assert.Equal("freeastroapi-dotnet/" + FreeAstroClient.SdkVersion, request.Headers["User-Agent"]);
         Assert.Equal("application/json", request.Headers["Accept"]);
-        Assert.Equal("0.1.0", FreeAstroClient.SdkVersion);
+        Assert.Equal("0.2.0", FreeAstroClient.SdkVersion);
     }
 
     [Fact]
