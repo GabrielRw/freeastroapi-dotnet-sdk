@@ -10,7 +10,7 @@ namespace FreeAstroApi
     public static partial class FreeAstroOperations
     {
         /// <summary>
-        /// Every public operation in the vendored OpenAPI document (142 operations) and the client method that calls it.
+        /// Every public operation in the vendored OpenAPI document (144 operations) and the client method that calls it.
         /// </summary>
         public static global::System.Collections.Generic.IReadOnlyList<global::FreeAstroApi.FreeAstroOperation> All { get; } = new global::FreeAstroApi.FreeAstroOperation[]
         {
@@ -127,6 +127,8 @@ namespace FreeAstroApi
             new("v2_vedic_horoscope_daily_personal", "POST", "/api/v2/vedic/horoscope/daily/personal", "Vedic.Horoscope.DailyPersonalAsync", false),
             new("v2_vedic_horoscope_daily_sign", "GET", "/api/v2/vedic/horoscope/daily/sign", "Vedic.Horoscope.DailySignAsync", false),
             new("v2_vedic_kp", "POST", "/api/v2/vedic/kp", "Vedic.KpAsync", false),
+            new("v2_vedic_kp_horary", "POST", "/api/v2/vedic/kp/horary", "Vedic.KpHoraryAsync", false),
+            new("v2_vedic_kp_horary_table", "GET", "/api/v2/vedic/kp/horary/table", "Vedic.KpHoraryTableAsync", false),
             new("v2_vedic_kp_render", "POST", "/api/v2/vedic/kp/render", "Vedic.KpRenderAsync", false),
             new("v2_vedic_match", "POST", "/api/v2/vedic/match", "Vedic.MatchAsync", false),
             new("v2_vedic_muhurat_personalized_search", "POST", "/api/v2/vedic/muhurat/personalized-search", "Vedic.Muhurat.PersonalizedSearchAsync", false),
