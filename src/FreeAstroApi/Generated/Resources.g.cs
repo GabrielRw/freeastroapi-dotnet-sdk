@@ -15,7 +15,7 @@ namespace FreeAstroApi
         public global::FreeAstroApi.Resources.AiResource Ai { get; private set; } = default!;
 
         /// <summary>
-        /// <c>chinese</c> operations (9 operations).
+        /// <c>chinese</c> operations (10 operations).
         /// </summary>
         public global::FreeAstroApi.Resources.ChineseResource Chinese { get; private set; } = default!;
 
@@ -132,7 +132,7 @@ namespace FreeAstroApi.Resources
     }
 
     /// <summary>
-    /// <c>chinese</c> operations (9 operations).
+    /// <c>chinese</c> operations (10 operations).
     /// </summary>
     public sealed partial class ChineseResource
     {
@@ -168,6 +168,29 @@ namespace FreeAstroApi.Resources
             var request = new global::FreeAstroApi.Internal.FreeAstroRequest("POST", "/api/v1/chinese/bazi", "application/json", "v1_chinese_bazi");
             request.SetJsonBody(body);
             return _transport.SendJsonAsync<global::FreeAstroApi.Models.BaziChartResponse>(request, options, cancellationToken);
+        }
+
+        /// <summary>
+        /// Render BaZi Chart (SVG/PNG)
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// Draw the Four Pillars table (ten gods, stems, branches, hidden stems) and the luck pillars.
+        /// </para>
+        /// <para><c>POST /api/v1/chinese/bazi/chart</c> (operation <c>v1_chinese_bazi_chart</c>).</para>
+        /// </remarks>
+        /// <param name="body">The request body.</param>
+        /// <param name="options">Per-request options: headers, idempotency key, timeout and retries.</param>
+        /// <param name="cancellationToken">A token that cancels the request.</param>
+        /// <returns>The raw response body and its content type (image/png, image/svg+xml).</returns>
+        /// <exception cref="global::FreeAstroApi.FreeAstroApiException">The API returned an error status code.</exception>
+        /// <exception cref="global::FreeAstroApi.FreeAstroNetworkException">The API could not be reached or timed out.</exception>
+        public global::System.Threading.Tasks.Task<global::FreeAstroApi.FreeAstroContent> BaziChartAsync(global::FreeAstroApi.Models.BaziChartRenderRequest body, global::FreeAstroApi.RequestOptions? options = null, global::System.Threading.CancellationToken cancellationToken = default)
+        {
+            global::FreeAstroApi.Internal.Guard.NotNull(body, nameof(body));
+            var request = new global::FreeAstroApi.Internal.FreeAstroRequest("POST", "/api/v1/chinese/bazi/chart", "image/png, image/svg+xml, application/json;q=0.5", "v1_chinese_bazi_chart");
+            request.SetJsonBody(body);
+            return _transport.SendContentAsync(request, options, cancellationToken);
         }
 
         /// <summary>

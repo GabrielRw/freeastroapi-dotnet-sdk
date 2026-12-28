@@ -10,12 +10,13 @@ namespace FreeAstroApi
     public static partial class FreeAstroOperations
     {
         /// <summary>
-        /// Every public operation in the vendored OpenAPI document (144 operations) and the client method that calls it.
+        /// Every public operation in the vendored OpenAPI document (145 operations) and the client method that calls it.
         /// </summary>
         public static global::System.Collections.Generic.IReadOnlyList<global::FreeAstroApi.FreeAstroOperation> All { get; } = new global::FreeAstroApi.FreeAstroOperation[]
         {
             new("v1_ai_generate", "POST", "/api/v1/ai/generate", "Ai.GenerateAsync", false),
             new("v1_chinese_bazi", "POST", "/api/v1/chinese/bazi", "Chinese.BaziAsync", false),
+            new("v1_chinese_bazi_chart", "POST", "/api/v1/chinese/bazi/chart", "Chinese.BaziChartAsync", false),
             new("v1_chinese_bazi_dictionary", "GET", "/api/v1/chinese/bazi/dictionary", "Chinese.BaziDictionaryAsync", false),
             new("v1_chinese_bazi_flow", "POST", "/api/v1/chinese/bazi/flow", "Chinese.BaziFlowAsync", false),
             new("v1_chinese_bazi_health", "POST", "/api/v1/chinese/bazi/health", "Chinese.BaziHealthAsync", false),
