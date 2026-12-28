@@ -125,6 +125,7 @@ namespace FreeAstroApi.Serialization
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FreeAstroApi.Models.BaziChartPillarZhiInfo))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FreeAstroApi.Models.BaziChartProfessional))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FreeAstroApi.Models.BaziChartProfessionalProfessionalDebug))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FreeAstroApi.Models.BaziChartRenderRequest))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FreeAstroApi.Models.BaziChartResponse))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FreeAstroApi.Models.BaziChartStar))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::FreeAstroApi.Models.BaziChartStarTriggerRule))]

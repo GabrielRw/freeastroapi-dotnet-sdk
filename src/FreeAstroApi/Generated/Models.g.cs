@@ -5035,6 +5035,24 @@ namespace FreeAstroApi.Models
         public double EquationOfTimeMinutes { get; set; }
 
         /// <summary>
+        /// The <c>birth_instant_utc</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("birth_instant_utc")]
+        public string BirthInstantUtc { get; set; } = default!;
+
+        /// <summary>
+        /// The <c>solar_term_reference_time</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("solar_term_reference_time")]
+        public string SolarTermReferenceTime { get; set; } = default!;
+
+        /// <summary>
+        /// The <c>solar_terms_timezone</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("solar_terms_timezone")]
+        public string SolarTermsTimezone { get; set; } = default!;
+
+        /// <summary>
         /// The <c>solar_terms</c> field.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("solar_terms")]
@@ -5611,6 +5629,18 @@ namespace FreeAstroApi.Models
         public int StartAgeYears { get; set; }
 
         /// <summary>
+        /// The <c>start_age_months</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("start_age_months")]
+        public int? StartAgeMonths { get; set; }
+
+        /// <summary>
+        /// The <c>start_age_days</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("start_age_days")]
+        public int? StartAgeDays { get; set; }
+
+        /// <summary>
         /// The <c>is_forward</c> field.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("is_forward")]
@@ -6035,6 +6065,158 @@ namespace FreeAstroApi.Models
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("xi_ji_method")]
         public string XiJiMethod { get; set; } = default!;
+
+        /// <summary>
+        /// Fields returned by the API that this SDK version does not model yet.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonExtensionData]
+        public global::System.Collections.Generic.Dictionary<string, global::System.Text.Json.JsonElement>? AdditionalProperties { get; set; }
+    }
+
+    /// <summary>
+    /// The <c>BaziChartRenderRequest</c> schema.
+    /// </summary>
+    public partial class BaziChartRenderRequest
+    {
+        /// <summary>
+        /// The <c>year</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("year")]
+        public int Year { get; set; }
+
+        /// <summary>
+        /// The <c>month</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("month")]
+        public int Month { get; set; }
+
+        /// <summary>
+        /// The <c>day</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("day")]
+        public int Day { get; set; }
+
+        /// <summary>
+        /// Birth hour. Omit it when the birth time is unknown: the hour pillar is then left blank instead of being calculated from an assumed time.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("hour")]
+        public int? Hour { get; set; }
+
+        /// <summary>
+        /// Birth minute. Requires hour; defaults to 0.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("minute")]
+        public int? Minute { get; set; }
+
+        /// <summary>
+        /// The <c>lat</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("lat")]
+        public double? Lat { get; set; }
+
+        /// <summary>
+        /// The <c>lng</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("lng")]
+        public double? Lng { get; set; }
+
+        /// <summary>
+        /// The <c>city</c> field.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("city")]
+        public string? City { get; set; }
+
+        /// <summary>
+        /// Default: <c>AUTO</c>.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("tz_str")]
+        public string? TzStr { get; set; }
+
+        /// <summary>
+        /// Allowed values: <c>M</c>, <c>F</c>. Default: <c>M</c>.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("sex")]
+        public string? Sex { get; set; }
+
+        /// <summary>
+        /// Allowed values: <c>civil</c>, <c>true_solar</c>, <c>true_solar_absolute</c>. Default: <c>civil</c>.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("time_standard")]
+        public string? TimeStandard { get; set; }
+
+        /// <summary>
+        /// Allowed values: <c>gregorian</c>, <c>julian</c>. Default: <c>gregorian</c>.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("calendar")]
+        public string? Calendar { get; set; }
+
+        /// <summary>
+        /// Label language. Stems and branches are always drawn in Chinese. Aliases: zh, zh-CN, zh-SG (zh-Hans); zh-TW, zh-HK, zh-MO (zh-Hant).
+        ///
+        /// Allowed values: <c>en</c>, <c>zh-Hans</c>, <c>zh-Hant</c>. Default: <c>en</c>.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("lang")]
+        public string? Lang { get; set; }
+
+        /// <summary>
+        /// Rendered output format.
+        ///
+        /// Allowed values: <c>svg</c>, <c>png</c>. Default: <c>svg</c>.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("format")]
+        public string? Format { get; set; }
+
+        /// <summary>
+        /// Render the whole chart, only the four pillars, or only the luck pillars.
+        ///
+        /// Allowed values: <c>full</c>, <c>pillars</c>, <c>luck</c>. Default: <c>full</c>.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("view")]
+        public string? View { get; set; }
+
+        /// <summary>
+        /// Allowed values: <c>light</c>, <c>dark</c>. Default: <c>light</c>.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("theme")]
+        public string? Theme { get; set; }
+
+        /// <summary>
+        /// Colour stems and branches by element. Off by default (monochrome).
+        ///
+        /// Default: <c>false</c>.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("color")]
+        public bool? Color { get; set; }
+
+        /// <summary>
+        /// rtl is the traditional order with the year pillar on the right; ltr puts it on the left.
+        ///
+        /// Allowed values: <c>rtl</c>, <c>ltr</c>. Default: <c>rtl</c>.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("column_order")]
+        public string? ColumnOrder { get; set; }
+
+        /// <summary>
+        /// mobile is a narrower table with larger text, made for phone screens.
+        ///
+        /// Allowed values: <c>desktop</c>, <c>mobile</c>. Default: <c>desktop</c>.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("layout")]
+        public string? Layout { get; set; }
+
+        /// <summary>
+        /// Image width in pixels: 960 for desktop and 390 for mobile by default. The height follows.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("width")]
+        public int? Width { get; set; }
+
+        /// <summary>
+        /// Raster scale used only when format is png.
+        ///
+        /// Default: <c>2.0</c>.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("png_quality_scale")]
+        public double? PngQualityScale { get; set; }
 
         /// <summary>
         /// Fields returned by the API that this SDK version does not model yet.
